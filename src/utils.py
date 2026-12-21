@@ -221,7 +221,7 @@ def _process_llm_index(indices, array_shape):
         )
     elif isinstance(indices, np.ndarray):
         print("[IndexingWrapper] Warning: numpy array indexing was converted to list")
-        processed = _process_llm_index(indices.tolist(), array_shape)
+        return _process_llm_index(indices.tolist(), array_shape)
     else:
         print(f"[IndexingWrapper] {indices} (type: {type(indices)}) not supported")
         raise TypeError("Indexing type not supported")
